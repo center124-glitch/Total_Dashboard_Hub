@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!--
   ================================================================
-  SBK Total Dashboard Hub — v6
+  SBK Total Dashboard Hub — v7
+  v7: - เพิ่ม SBK Traffic Intelligence → 6 แอป (PC 3×2)
+      - การ์ดย้อมสีประจำแอปเต็มใบ (เดิมโหมดสว่างเกือบขาว) ทั้งโหมดสว่าง/มืด
   v6: - นำ Traffic Monitoring System ออก → เหลือ 5 แอป (PC 3+2, การ์ดใบสุดท้ายขยายเต็มแถว)
   v5: - นำ Security Personality Report ออก → เหลือ 6 แอป (PC 3×2, มือถือ 2×3)
   v4: - เพิ่ม Security Personality Report (ศูนย์รายงานผลตรวจบุคลิกภาพ) แทน Daily/Monthly Personality Report → รวม 7 แอป
@@ -234,8 +236,9 @@
     container-type:size; min-height:0; display:flex; flex-direction:column;
     transition:transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; animation:cardIn .6s both; outline:none; }
   /* v4: พื้นการ์ดทึบ + ย้อมสีประจำแอปอ่อน ๆ + สปอตไลต์ตามเมาส์ (ใช้ตัวแปร --c1rgb/--c2rgb/--c3rgb ที่ JS ใส่ให้แต่ละใบ) */
-  :root{ --card-bg:rgba(255,255,255,.94); --tint:.10; --wm:.09; }
-  :root[data-theme="dark"]{ --card-bg:rgba(10,10,30,.90); --tint:.24; --wm:.13; }
+  /* v7: ย้อมสีประจำแอปเต็มใบ (โหมดสว่างเดิมเกือบขาว) — --tint คือความเข้มของสี, --card-bg คือพื้นรองใต้สี */
+  :root{ --card-bg:rgba(255,255,255,.82); --tint:.30; --wm:.14; }
+  :root[data-theme="dark"]{ --card-bg:rgba(10,10,30,.86); --tint:.38; --wm:.16; }
   .app-card{ --rx:0deg; --ry:0deg; --ty:0px; --mx:50%; --my:0%; --spot:0;
     transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
     transition:transform .25s ease-out, box-shadow .35s, scale .15s;
@@ -244,7 +247,7 @@
   .app-card.glass{ border:0;
     background:
       radial-gradient(360px circle at var(--mx) var(--my), rgba(var(--c2rgb),var(--spot)), transparent 60%),
-      linear-gradient(150deg, rgba(var(--c1rgb),var(--tint)) 0%, rgba(var(--c3rgb),calc(var(--tint) * .45)) 55%, transparent 100%),
+      linear-gradient(150deg, rgba(var(--c1rgb),var(--tint)) 0%, rgba(var(--c2rgb),calc(var(--tint) * .75)) 50%, rgba(var(--c3rgb),calc(var(--tint) * .6)) 100%),
       var(--card-bg);
     box-shadow:0 14px 34px -16px rgba(0,0,0,.55), 0 0 0 1px rgba(var(--c1rgb),.12); }
   /* ขอบไล่สีหมุนรอบการ์ด */
@@ -554,6 +557,10 @@ const APPS = [
     desc:'วิเคราะห์ยอดลูกค้า/ยานพาหนะเข้า-ออก แยกตามประตูทางเข้า',
     url:'https://center124-glitch.github.io/SBK_Gate_Analytics/',
     grad:['#047857','#10b981','#a3e635'], icon:'gate', tags:'ประตู gate ทางเข้า' },
+  { id:'traffic-intel', name:'SBK Traffic Intelligence', th:'วิเคราะห์ยอดลูกค้าและยานพาหนะ',
+    desc:'ระบบวิเคราะห์ยอดลูกค้าและยานพาหนะเข้า-ออก ศูนย์การค้าซีคอน บางแค',
+    url:'https://center124-glitch.github.io/SBK_Traffic_Intelligence/',
+    grad:['#a21caf','#d946ef','#f0abfc'], icon:'traffic', badge:'ใหม่', tags:'traffic intelligence จราจร วิเคราะห์ ลูกค้า ยานพาหนะ' },
 ];
 
 /* ไอคอน SVG ของแต่ละแอป (stroke = currentColor เพื่อให้สีขาวบนพื้น gradient) */
